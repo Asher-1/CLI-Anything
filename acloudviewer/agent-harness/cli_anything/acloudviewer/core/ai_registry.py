@@ -38,6 +38,7 @@ _COMMANDS = (
     AICommand("map-anything", "MAP_ANYTHING_RECONSTRUCT", "MapAnything multiview reconstruction", "image-sets"),
     AICommand("querysplat", "QUERY_SPLAT", "QuerySplat multiview image-to-3DGS prediction", "image-sets"),
     AICommand("vlx-seek", "VLXSEEK_RUN", "VLX-Seek fine-grained open-vocabulary grounding (detection/grounding/counting/region caption/region OCR)", "images"),
+    AICommand("wevisone", "WEVISONE_RUN", "WeVisOne-VL unified visual perception (detection/referring/point/counting/OCR/segmentation/matting/visual prompt/freeform)", "images"),
     AICommand("sam3d", "SAM3D_GENERATE", "SAM3D image-to-3D generation"),
     AICommand("openpcdet", "OPENPCDET_DETECT", "OpenPCDet LiDAR point cloud 3D object detection", "point-clouds"),
     AICommand("ram", "RAM_TAG", "RAM/RAM++ image tagging and Tag2Text captioning"),

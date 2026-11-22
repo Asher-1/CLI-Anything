@@ -135,8 +135,8 @@ cli-anything-acloudviewer  # REPL (general)
 
 Every AICore plugin (RMBG, DeepLSD, RF-DETR, YOLO, YOLO tracking, DA3,
 FaceDetect, GKD, OCR, SAM3, LightGlue, FreeSplatter, TRELLIS, LingbotMap,
-AnyLabeling, MapAnything, SAM3D, OpenPCDet, QuerySplat, VLX-Seek, RAM,
-RelateAnything) exposes one native batch command. Always ask
+AnyLabeling, MapAnything, SAM3D, OpenPCDet, QuerySplat, VLX-Seek, WeVisOne,
+RAM, RelateAnything) exposes one native batch command. Always ask
 the installed binary for the task schema before running it; option names and
 defaults are owned by the plugin, not by this harness.
 
