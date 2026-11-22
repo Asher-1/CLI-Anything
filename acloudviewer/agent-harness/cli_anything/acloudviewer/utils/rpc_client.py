@@ -56,8 +56,11 @@ class ACloudViewerRPCClient:
         # - max_size: aicore.batch embeds the whole batch manifest, which
         #   exceeds websockets' 1 MiB default for large batches;
         # - proxy: websockets >= 15 routes ws:// through HTTP(S)_PROXY unless
-        #   NO_PROXY lists the host, which breaks the loopback connection.
-        options: dict[str, Any] = {"max_size": None}
+        #   NO_PROXY lists the host, which breaks the loopback connection;
+        # - ping_interval: heavy GUI imports (e.g. Bundler cameras) block the
+        #   main thread past the 20s default keepalive, dropping the call with
+        #   1011; the loopback control channel does not need client keepalive.
+        options: dict[str, Any] = {"max_size": None, "ping_interval": None}
         if "proxy" in inspect.signature(ws_sync.connect).parameters:
             options["proxy"] = None
         self._ws = ws_sync.connect(self._url, **options)

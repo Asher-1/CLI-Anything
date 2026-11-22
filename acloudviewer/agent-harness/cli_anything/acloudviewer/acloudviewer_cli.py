@@ -3407,10 +3407,24 @@ def reconstruct_auto(image_path, workspace_path, quality, data_type,
     if import_results is None:
         import_results = (backend.mode == "gui")
 
-    if import_results and result.get("outputs"):
+    if import_results:
         imported = []
+        # Import cameras + sparse points through the GUI's reconstruction
+        # owner (ReconstructionWidget::ImportReconstruction), which builds
+        # ccCameraSensor entities from COLMAP's EXIF-corrected sensor W/H
+        # without decoding images (lightweight, no ortho-rectification).
+        if backend.mode == "gui":
+            sparse_dir = Path(workspace_path) / "sparse" / "0"
+            if sparse_dir.is_dir():
+                try:
+                    backend.qt_invoke("ImportReconstruction",
+                                      class_contains="ReconstructionWidget",
+                                      args=[str(sparse_dir)])
+                    imported.append(str(sparse_dir))
+                except Exception as e:
+                    result["camera_import_error"] = str(e)
         for category in ("textured_mesh", "mesh", "fused_ply"):
-            for path in result["outputs"].get(category, []):
+            for path in result.get("outputs", {}).get(category, []):
                 try:
                     backend.open_file(path, silent=True)
                     imported.append(path)
