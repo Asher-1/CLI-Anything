@@ -6,7 +6,10 @@ source of truth for options: ``ai schema`` asks each command for its HELP JSON.
 
 from __future__ import annotations
 
+import os
+import re
 from dataclasses import asdict, dataclass
+from pathlib import Path
 
 
 @dataclass(frozen=True)
@@ -48,9 +51,48 @@ _COMMANDS = (
 _BY_NAME = {item.name: item for item in _COMMANDS}
 _BY_COMMAND = {item.command: item for item in _COMMANDS}
 
+# The paired ACloudViewer source owns which batch commands actually exist
+# (qJSonRPCPlugin's aicore.batch whitelist). Advertising tasks the paired
+# viewer cannot run breaks older checkouts, so the listing narrows to that
+# whitelist whenever a source tree is detectable; without one (standalone
+# harness install) every known task is listed.
+_WHITELIST_RELPATH = Path(
+    "plugins/core/Standard/qJSonRPCPlugin/src/JsonRPCMethodsAI.cpp")
+
+
+def _paired_batch_whitelist() -> set[str] | None:
+    """Read the aicore.batch whitelist from the paired ACloudViewer source.
+
+    Search ``ACV_REPO_ROOT`` first, then the working directory and its
+    parents (CI runs the harness from inside the viewer checkout). Returns
+    ``None`` when no source tree is found or the whitelist cannot be parsed,
+    keeping the full registry as the fail-open default.
+    """
+    roots: list[Path] = []
+    env_root = os.environ.get("ACV_REPO_ROOT")
+    if env_root:
+        roots.append(Path(env_root))
+    cwd = Path.cwd()
+    roots.extend([cwd, *cwd.parents])
+    for root in roots:
+        source = root / _WHITELIST_RELPATH
+        if not source.is_file():
+            continue
+        try:
+            text = source.read_text(encoding="utf-8")
+        except OSError:
+            return None
+        block = re.search(r"kCommands\s*=\s*\{([^}]*)\}", text)
+        if not block:
+            return None
+        return set(re.findall(r'"([A-Z][A-Z0-9_]*)"', block.group(1)))
+    return None
+
 
 def list_ai_commands() -> list[dict]:
-    return [asdict(item) for item in _COMMANDS]
+    whitelist = _paired_batch_whitelist()
+    return [asdict(item) for item in _COMMANDS
+            if whitelist is None or item.command in whitelist]
 
 
 def resolve_ai_command(value: str) -> AICommand:

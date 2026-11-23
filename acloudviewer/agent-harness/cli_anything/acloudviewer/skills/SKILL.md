@@ -138,7 +138,11 @@ FaceDetect, GKD, OCR, SAM3, LightGlue, FreeSplatter, TRELLIS, LingbotMap,
 AnyLabeling, MapAnything, SAM3D, OpenPCDet, QuerySplat, VLX-Seek, WeVisOne,
 RAM, RelateAnything) exposes one native batch command. Always ask
 the installed binary for the task schema before running it; option names and
-defaults are owned by the plugin, not by this harness.
+defaults are owned by the plugin, not by this harness. `ai list` narrows to
+the paired viewer's `aicore.batch` whitelist when run inside an ACloudViewer
+source checkout (`ACV_REPO_ROOT` or a working-directory ancestor), so older
+viewers are never advertised tasks they cannot run; standalone installs list
+every known task.
 
 ```bash
 cli-anything-acloudviewer --json ai list                 # task -> native command

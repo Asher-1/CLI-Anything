@@ -1475,7 +1475,7 @@ def ai_group():
 @ai_group.command("list")
 @handle_error
 def ai_list():
-    """List every stable AICore batch task."""
+    """List stable AICore batch tasks the paired ACloudViewer supports."""
     output(get_backend().ai_list())
 
 
