@@ -884,7 +884,7 @@ def install_models_cmd(task, list_matrix, images, input_dir, input_list,
     judged by a zero-side-effect DOWNLOAD parser probe against the actual
     binary, not a hardcoded list: ecvAICoreBatch::prepare() commands accept
     the token (the fetch runs through the shared ecvModelDownloader), while
-    the handleSchemaHelp legacy bridge (map-anything, yolo-track, sam3d)
+    the handleSchemaHelp legacy bridge (multi-view-recon, yolo-track, sam3d)
     rejects it with "Unknown argument". The probe therefore stays truthful
     even if a command migrates between the two forms. Tasks that reject
     DOWNLOAD must prefetch through the GUI dialog.

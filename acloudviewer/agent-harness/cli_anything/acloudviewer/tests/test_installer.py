@@ -1435,9 +1435,9 @@ class TestProbeDownloadSupport:
 
     def test_bridge_command_rejects_token(self):
         backend = self._backend(
-            "MAP_ANYTHING_RECONSTRUCT returned no RESULT_JSON: Unknown "
-            "argument after -MAP_ANYTHING_RECONSTRUCT: DOWNLOAD")
-        assert _probe_download_support(backend, "map-anything") is False
+            "MULTI_VIEW_RECONSTRUCT returned no RESULT_JSON: Unknown "
+            "argument after -MULTI_VIEW_RECONSTRUCT: DOWNLOAD")
+        assert _probe_download_support(backend, "multi-view-recon") is False
 
     def test_missing_task_is_surfaced_not_judged(self):
         backend = self._backend(

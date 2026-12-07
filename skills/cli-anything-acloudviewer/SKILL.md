@@ -88,7 +88,7 @@ no conda), macOS/Windows create the `cloudViewer` conda env from `.ci/*.yml`
 and configure with `-DBUILD_WITH_CONDA=ON`. `install models` judges
 DOWNLOAD support by a zero-side-effect DOWNLOAD parser probe against the
 actual binary (prepare-form commands accept the token; the legacy
-handleSchemaHelp bridge — map-anything, yolo-track, sam3d — rejects it with
+handleSchemaHelp bridge — multi-view-recon, yolo-track, sam3d — rejects it with
 "Unknown argument"), so the verdict follows whatever form the shipped
 binary uses and never relies on a hardcoded task list. Old binaries may
 answer `--list` rows with a "plugin missing or too old" error instead of a
@@ -135,7 +135,7 @@ cli-anything-acloudviewer  # REPL (general)
 
 Every AICore plugin (RMBG, DeepLSD, RF-DETR, YOLO, YOLO tracking, DA3,
 FaceDetect, GKD, OCR, SAM3, LightGlue, FreeSplatter, TRELLIS, LingbotMap,
-AnyLabeling, MapAnything, SAM3D, OpenPCDet, QuerySplat, VLX-Seek, WeVisOne,
+AnyLabeling, MultiViewRecon, SAM3D, OpenPCDet, QuerySplat, VLX-Seek, WeVisOne,
 RAM, RelateAnything) exposes one native batch command. Always ask
 the installed binary for the task schema before running it; option names and
 defaults are owned by the plugin, not by this harness. `ai list` narrows to
