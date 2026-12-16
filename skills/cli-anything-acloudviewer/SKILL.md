@@ -152,6 +152,11 @@ cli-anything-acloudviewer --json ai run ocr \
   --option LANG=en --option LAYOUT=true
 cli-anything-acloudviewer --json ai run yolo-track \
   --model yolo11n.gguf --option VIDEO=clip.mp4 --option TRACKS_JSON=tracks.json
+# Monocular MoGe-2/MoGe-3 take one image; repeat OUT_SIZE for H W (or HxW)
+cli-anything-acloudviewer --json ai run multi-view-recon \
+  --image photo.jpg --out-dir ./moge-out --model moge3-q8_0.gguf \
+  --option OUT_SIZE=731 --option OUT_SIZE=1024 \
+  --option RAW_OUTPUT_DIR=raw
 
 # Ordinary or third-party plugin command; --arg keeps legacy argv order
 cli-anything-acloudviewer --json plugin run ANIMATION \
@@ -165,6 +170,14 @@ through repeatable `--option KEY=VALUE` (JSON values keep their type; repeat a
 key for lists). The result is the command's `acloudviewer.aicore.batch/1`
 manifest. Both commands run an isolated headless child whenever a local binary
 exists; GUI mode falls back to JSON-RPC `aicore.batch` only without one.
+
+MultiViewRecon (`multi-view-recon`) covers VGGT-Omega / Pi3 / Pi4 /
+MapAnything / DUSt3R / MoGe-2 / MoGe-3: one image for monocular MoGe-2/MoGe-3,
+2 for DUSt3R, >=2 for the other families. For MoGe, `OUT_SIZE H W` (repeat
+`OUT_SIZE` for H and W, or pass one `HxW` token; also `OUT_HEIGHT`/`OUT_WIDTH`)
+resamples the raw heads to that grid; omit it to keep the patch-aligned input
+grid (the upstream C ABI default). Schema options come from `ai schema
+multi-view-recon`.
 
 ## Command Groups
 

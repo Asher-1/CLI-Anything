@@ -129,6 +129,28 @@ class TestPluginAndAICoreCommands:
         with pytest.raises(BackendError):
             backend._plugin_command_args("OCR_RECOGNIZE", {"X": {"nested": 1}})
 
+    def test_multiviewrecon_moge_single_image_and_out_size_encoding(self):
+        """MoGe-2/MoGe-3 take one IMAGE; OUT_SIZE repeats H W (native
+        upstream spelling) or accepts the single-token HxW form."""
+        from cli_anything.acloudviewer.core.ai_registry import resolve_ai_command
+        command = resolve_ai_command("multi-view-recon")
+        assert command.command == "MULTI_VIEW_RECONSTRUCT"
+        assert ACloudViewerBackend._plugin_command_args(
+            "MULTI_VIEW_RECONSTRUCT", {
+                "IMAGE": "photo.jpg", "OUT_DIR": "/tmp/moge-out",
+                "MODEL": "moge3-q8_0.gguf", "OUT_SIZE": [731, 1024],
+            }) == [
+            "-MULTI_VIEW_RECONSTRUCT", "IMAGE", "photo.jpg",
+            "OUT_DIR", "/tmp/moge-out", "MODEL", "moge3-q8_0.gguf",
+            "OUT_SIZE", "731", "OUT_SIZE", "1024"]
+        assert ACloudViewerBackend._plugin_command_args(
+            "MULTI_VIEW_RECONSTRUCT", {
+                "IMAGE": "photo.jpg", "OUT_DIR": "/tmp/moge-out",
+                "OUT_SIZE": "731x1024",
+            }) == [
+            "-MULTI_VIEW_RECONSTRUCT", "IMAGE", "photo.jpg",
+            "OUT_DIR", "/tmp/moge-out", "OUT_SIZE", "731x1024"]
+
     @patch.object(ACloudViewerBackend, 'find_binary', return_value="/path/to/acv")
     def test_headless_ai_run_parses_manifest(self, mock_find, tmp_path):
         backend = ACloudViewerBackend(mode="headless")

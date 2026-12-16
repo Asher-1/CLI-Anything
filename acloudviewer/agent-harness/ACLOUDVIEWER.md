@@ -302,6 +302,21 @@ parsers reject unknown keys. Both commands spawn an isolated headless child
 when a local binary exists; GUI mode uses JSON-RPC `aicore.batch` only when no
 local binary is available.
 
+MultiViewRecon (`multi-view-recon`) covers VGGT-Omega / Pi3 / Pi4 /
+MapAnything / DUSt3R / MoGe-2 / MoGe-3: one image for monocular MoGe-2/MoGe-3,
+2 for DUSt3R, >=2 for the other families. `ai schema multi-view-recon` lists
+the native options including MoGe's `OUT_SIZE H W` (`--option OUT_SIZE=731
+--option OUT_SIZE=1024` or one `HxW` token; also `OUT_HEIGHT`/`OUT_WIDTH`),
+which resamples the raw MoGe heads to that grid (omit for the patch-aligned
+input grid, the upstream C ABI default):
+
+```bash
+cli-anything-acloudviewer --json ai run multi-view-recon \
+  --image photo.jpg --out-dir ./moge-out --model moge3-q8_0.gguf \
+  --option OUT_SIZE=731 --option OUT_SIZE=1024 \
+  --option RAW_OUTPUT_DIR=raw
+```
+
 ### JSON-RPC API (48+ methods)
 
 GUI-mode RPC methods exposed by the `qJSonRPCPlugin`:

@@ -38,7 +38,7 @@ _COMMANDS = (
     AICommand("lingbot-map", "LINGBOT_MAP_RECONSTRUCT", "LingBot RGB sequence/video mapping", "sequence-or-video"),
     AICommand("anylabel", "ANYLABEL_INFER", "qAnyLabeling generic auto-annotation"),
     AICommand("llm", "LLM_GENERATE", "Local LLM/VLM text generation", "text-or-images"),
-    AICommand("multi-view-recon", "MULTI_VIEW_RECONSTRUCT", "MultiViewRecon multiview reconstruction", "image-sets"),
+    AICommand("multi-view-recon", "MULTI_VIEW_RECONSTRUCT", "MultiViewRecon multi-view/monocular reconstruction (MoGe-2/MoGe-3 need 1 image)", "image-sets"),
     AICommand("querysplat", "QUERY_SPLAT", "QuerySplat multiview image-to-3DGS prediction", "image-sets"),
     AICommand("vlx-seek", "VLXSEEK_RUN", "VLX-Seek fine-grained open-vocabulary grounding (detection/grounding/counting/region caption/region OCR)", "images"),
     AICommand("wevisone", "WEVISONE_RUN", "WeVisOne-VL unified visual perception (detection/referring/point/counting/OCR/segmentation/matting/visual prompt/freeform)", "images"),
