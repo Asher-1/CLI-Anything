@@ -172,12 +172,18 @@ manifest. Both commands run an isolated headless child whenever a local binary
 exists; GUI mode falls back to JSON-RPC `aicore.batch` only without one.
 
 MultiViewRecon (`multi-view-recon`) covers VGGT-Omega / Pi3 / Pi4 /
-MapAnything / DUSt3R / MoGe-2 / MoGe-3: one image for monocular MoGe-2/MoGe-3,
-2 for DUSt3R, >=2 for the other families. For MoGe, `OUT_SIZE H W` (repeat
-`OUT_SIZE` for H and W, or pass one `HxW` token; also `OUT_HEIGHT`/`OUT_WIDTH`)
-resamples the raw heads to that grid; omit it to keep the patch-aligned input
-grid (the upstream C ABI default). Schema options come from `ai schema
-multi-view-recon`.
+MapAnything / DUSt3R / MoGe-2 / MoGe-3 / LoopMap: one image for monocular
+MoGe-2/MoGe-3, 2 for DUSt3R, >=2 for the other families. For MoGe, `OUT_SIZE H W`
+(repeat `OUT_SIZE` for H and W, or pass one `HxW` token; also
+`OUT_HEIGHT`/`OUT_WIDTH`) resamples the raw heads to that grid; omit it to keep
+the patch-aligned input grid (the upstream C ABI default). LoopMap exposes its
+adaptive refinement loop (`LOOP_MAX_STEPS`, `LOOP_CUTOFF`, `LOOP_PATIENCE`,
+`LOOP_DECODE_STEPS`), the exact F32 profile (`LOOP_F32_ACCURACY`, default 1) and
+the chunked memory-efficient schedule (`MEMORY_EFFICIENT`, `CHUNK_TOKENS`,
+`HOST_OFFLOAD_ABOVE_PATCHES`, `RETAINED_OUTPUTS=dense|camera|none`); extra
+decoded passes are also exported as `pass<K>.*.bin` under `RAW_OUTPUT_DIR`. The
+multi-process sequence-parallel schedule is not supported. Schema options come
+from `ai schema multi-view-recon`.
 
 ## Command Groups
 
